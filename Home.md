@@ -15,3 +15,15 @@ Another way, used here: http://rpubs.com/cyclemumner/spatial-normal-forms
 ```R
   mutate(uu = paste(pmin(V1, V2), pmax(V1, V2), sep = "_")) %>% distinct(uu, .keep_all = TRUE)
 ```
+
+
+## Fast polygon creation
+
+Drop the use of st_polygon
+
+Used in spex and graticule. 
+
+```R
+  ## split the mesh and construct simple features POLYGONS (without checking them)
+  l <- lapply(split(t(qm$vb[1:2, qm$ib]), rep(seq_len(ncol(qm$ib)), each = 4)), function(x) structure(list(matrix(x, ncol = 2)[c(1, 2, 3, 4, 1), ]),
+```
